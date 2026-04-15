@@ -1,0 +1,144 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90D9"/>
+      <stop offset="50%" style="stop-color:#2E6BB5"/>
+      <stop offset="100%" style="stop-color:#1B4F8A"/>
+    </linearGradient>
+
+    <!-- Glow for flow lines -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Subtle inner shadow -->
+    <filter id="innerShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+      <feOffset dx="0" dy="4" result="offsetBlur"/>
+      <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inverse"/>
+      <feFlood flood-color="#000000" flood-opacity="0.12" result="color"/>
+      <feComposite in="color" in2="inverse" operator="in" result="shadow"/>
+      <feComposite in="shadow" in2="SourceGraphic" operator="over"/>
+    </filter>
+
+    <!-- Card shadow -->
+    <filter id="cardShadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+
+    <!-- Flow line gradient -->
+    <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0.3)"/>
+      <stop offset="50%" style="stop-color:rgba(255,255,255,0.7)"/>
+      <stop offset="100%" style="stop-color:rgba(255,255,255,0.3)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- macOS rounded rectangle background -->
+  <rect x="20" y="20" width="984" height="984" rx="228" ry="228" fill="url(#bgGrad)"/>
+
+  <!-- Subtle overlay pattern -->
+  <rect x="20" y="20" width="984" height="492" rx="228" ry="228"
+        fill="white" opacity="0.04"/>
+
+  <!-- Column backgrounds (kanban lists) -->
+  <rect x="135" y="220" width="220" height="584" rx="24" fill="white" opacity="0.10"/>
+  <rect x="402" y="220" width="220" height="584" rx="24" fill="white" opacity="0.10"/>
+  <rect x="669" y="220" width="220" height="584" rx="24" fill="white" opacity="0.10"/>
+
+  <!-- Column headers -->
+  <rect x="155" y="240" width="180" height="8" rx="4" fill="white" opacity="0.30"/>
+  <rect x="422" y="240" width="180" height="8" rx="4" fill="white" opacity="0.30"/>
+  <rect x="689" y="240" width="180" height="8" rx="4" fill="white" opacity="0.30"/>
+
+  <!-- Cards - Column 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="155" y="275" width="180" height="90" rx="14" fill="white" opacity="0.95"/>
+    <rect x="155" y="275" width="180" height="6" rx="3"
+          fill="#4A90D9" opacity="0.8"
+          clip-path="inset(0 0 84 0 round 14)"/>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="155" y="385" width="180" height="75" rx="14" fill="white" opacity="0.90"/>
+    <rect x="155" y="385" width="180" height="6" rx="3"
+          fill="#50B87A" opacity="0.8"
+          clip-path="inset(0 0 69 0 round 14)"/>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="155" y="480" width="180" height="65" rx="14" fill="white" opacity="0.60"/>
+  </g>
+
+  <!-- Cards - Column 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="422" y="275" width="180" height="85" rx="14" fill="white" opacity="0.95"/>
+    <rect x="422" y="275" width="180" height="6" rx="3"
+          fill="#E8A838" opacity="0.8"
+          clip-path="inset(0 0 79 0 round 14)"/>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="422" y="380" width="180" height="70" rx="14" fill="white" opacity="0.75"/>
+  </g>
+
+  <!-- Cards - Column 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="689" y="275" width="180" height="80" rx="14" fill="white" opacity="0.95"/>
+    <rect x="689" y="275" width="180" height="6" rx="3"
+          fill="#D45B5B" opacity="0.8"
+          clip-path="inset(0 0 74 0 round 14)"/>
+  </g>
+
+  <!-- Card content lines (text placeholders) -->
+  <rect x="175" y="295" width="100" height="6" rx="3" fill="#2E6BB5" opacity="0.25"/>
+  <rect x="175" y="310" width="140" height="5" rx="2.5" fill="#000" opacity="0.08"/>
+  <rect x="175" y="322" width="90" height="5" rx="2.5" fill="#000" opacity="0.06"/>
+
+  <rect x="175" y="405" width="120" height="6" rx="3" fill="#2E6BB5" opacity="0.25"/>
+  <rect x="175" y="420" width="80" height="5" rx="2.5" fill="#000" opacity="0.06"/>
+
+  <rect x="442" y="295" width="110" height="6" rx="3" fill="#2E6BB5" opacity="0.25"/>
+  <rect x="442" y="310" width="140" height="5" rx="2.5" fill="#000" opacity="0.08"/>
+
+  <rect x="709" y="295" width="90" height="6" rx="3" fill="#2E6BB5" opacity="0.25"/>
+  <rect x="709" y="310" width="130" height="5" rx="2.5" fill="#000" opacity="0.06"/>
+
+  <!-- Flow connection curves -->
+  <g filter="url(#glow)">
+    <!-- Flow from column 1 to column 2 -->
+    <path d="M335 320 C380 320, 370 320, 422 320"
+          stroke="white" stroke-width="3" fill="none" opacity="0.5"
+          stroke-linecap="round"/>
+
+    <!-- Flow from column 2 to column 3 -->
+    <path d="M602 315 C650 315, 640 315, 689 315"
+          stroke="white" stroke-width="3" fill="none" opacity="0.5"
+          stroke-linecap="round"/>
+
+    <!-- Curved flow line across the bottom -->
+    <path d="M200 600 C300 640, 400 560, 512 600 C624 640, 724 560, 844 600"
+          stroke="url(#flowGrad)" stroke-width="3.5" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Flow nodes/dots on the curve -->
+  <circle cx="200" cy="600" r="6" fill="white" opacity="0.7"/>
+  <circle cx="512" cy="600" r="7" fill="white" opacity="0.85"/>
+  <circle cx="844" cy="600" r="6" fill="white" opacity="0.7"/>
+
+  <!-- Small connection dots -->
+  <circle cx="356" cy="600" r="4" fill="white" opacity="0.4"/>
+  <circle cx="668" cy="600" r="4" fill="white" opacity="0.4"/>
+
+  <!-- Node connection lines (flow map representation) -->
+  <line x1="206" y1="600" x2="506" y2="600" stroke="white" stroke-width="1.5" opacity="0.15"/>
+  <line x1="519" y1="600" x2="838" y2="600" stroke="white" stroke-width="1.5" opacity="0.15"/>
+
+  <!-- Subtle label pills on first card -->
+  <rect x="175" y="340" width="28" height="8" rx="4" fill="#50B87A" opacity="0.6"/>
+  <rect x="208" y="340" width="22" height="8" rx="4" fill="#E8A838" opacity="0.6"/>
+
+  <!-- Checkmark on column 3 card -->
+  <circle cx="850" cy="340" r="10" fill="white" opacity="0.0"/>
+  <path d="M840 340 L847 347 L858 333" stroke="#50B87A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+</svg>
